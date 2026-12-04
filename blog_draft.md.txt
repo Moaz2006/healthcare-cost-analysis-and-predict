@@ -1,0 +1,15 @@
+# Can a Few Numbers Predict Healthcare Costs? What 50 Patients Taught Me
+
+Imagine a company that provides health insurance for its employees. To plan its budget, it needs to know how much each employee will cost in healthcare every year, and what that adds up to in total.
+
+That was the problem I worked on. I received a dataset of 50 patients, spent time understanding what each column means, wrote a clear problem statement, and listed the questions I wanted the data to answer.
+
+I started by checking the data quality. There were no duplicate rows and no missing values. Then I looked for outliers and found only one patient, who was above the upper bound by a very small margin. I decided to keep that patient, because the dataset is already small and the value was realistic.
+
+Next, I explored the data. Most annual costs fell between 7,000 and 13,000. Smokers cost about 8% more on average than non-smokers, and patients with a chronic condition cost about 12% more than those without one. I also checked how age and BMI relate to cost. Age had a weak positive correlation (0.26), and BMI had almost none.
+
+For the machine learning part, I dropped the PatientID column because it carries no useful information, and I converted the text columns into numbers. Then I split the data, trained three models (Linear Regression, Ridge and Random Forest), and tested them with cross-validation. All of them performed poorly, most likely because the dataset is so small. None of them beat a simple baseline that always predicts the average cost, and a statistical test showed that none of the factors was significant.
+
+This project taught me a few things. First, data matters a lot, and its size has to be large enough for predictions to be reliable. Second, the way rows are split between training and testing can change the results noticeably, especially with small data, which is why cross-validation is a safer way to judge a model.
+
+In the real world, a company should not build its insurance budget on a model like this one. It should first collect more patients and richer information, and only then trust a prediction. Even a negative result is useful, because it tells us what the data cannot support.
